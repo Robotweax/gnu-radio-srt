@@ -1,9 +1,11 @@
-# gr-robotweax-srt
+# GNU Radio over SRT
 
-GNU Radio out-of-tree module that carries continuous sample streams over an
-impaired IP network using the [Robotweax SRT](https://github.com/Robotweax/srt)
+The `gr-robotweax-srt` out-of-tree module carries continuous sample streams over an
+impaired IP network using the [Robotweax Transport](https://github.com/Robotweax/transport)
 public C API, with bounded buffering, reported discontinuities and predictable
 shutdown.
+
+Haivision created and open-sourced Secure Reliable Transport (SRT) and continues to maintain the protocol.
 
 **Status: release candidate 0.1.0-rc3 in preparation.** The module has two blocks,
 `srt_sink` and `srt_source`, that carry f32 or cf32 sample streams between
@@ -45,7 +47,7 @@ project has used it. Field readiness is not claimed.** Read
 |---|---|
 | OS | Ubuntu 24.04 LTS in Docker: aarch64 locally, x86-64 on a hosted CI runner |
 | GNU Radio | 3.10.9.2 (Ubuntu package) |
-| Robotweax SRT | 0.3.2, commit `e45d0edd`, shared library, OpenSSL backend |
+| Robotweax Transport | 0.3.2, commit `e45d0edd`, shared library, OpenSSL backend |
 | Toolchain | GCC 13.3, CMake 3.28, Ninja 1.11, Python 3.12, pybind11 2.11, NumPy 1.26 |
 
 Nothing else is implied to work.
@@ -56,7 +58,7 @@ To use the module, follow [docs/install.md](docs/install.md). This section is
 for working on it.
 
 Everything runs in a development image built from the pins in the lockfile.
-The image build needs Docker and a git checkout of Robotweax SRT that contains
+The image build needs Docker and a git checkout of Robotweax Transport that contains
 the pinned commit (default: `../srt`).
 
 ```sh
@@ -131,3 +133,5 @@ passphrase for local tests; there is no automatic fallback to it.
 
 GPL-3.0-or-later, see [LICENSE](LICENSE) and
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+SRT is a registered trademark of Haivision Systems Inc. [SRT Alliance trademark terms](https://srtalliance.org/membership-terms/).
